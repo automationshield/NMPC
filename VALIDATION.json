@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-23",
+  "default_configuration": "four-state NMPC + EKF, N10, Ts20ms, full HPIPM, RK4x4",
+  "source_files_shared_between_ides": 179,
+  "builds": [
+    {
+      "ide": "PlatformIO",
+      "observer": "EKF",
+      "passed": true,
+      "tested_on_relocated_path_with_spaces": true
+    },
+    {
+      "ide": "PlatformIO",
+      "observer": "MHE",
+      "passed": true,
+      "tested_on_relocated_path_with_spaces": true
+    },
+    {
+      "ide": "STM32CubeIDE 2.0.0",
+      "configuration": "Debug",
+      "observer": "EKF",
+      "passed": true
+    },
+    {
+      "ide": "STM32CubeIDE 2.0.0",
+      "configuration": "Release",
+      "observer": "MHE",
+      "passed": true,
+      "tested_on_relocated_path_with_spaces": true
+    }
+  ],
+  "configuration_switch_recompiles_firmware": true,
+  "matlab_python_generation": {
+    "configuration_match": true,
+    "checked_export_fields": 346,
+    "runtime_headers_match": true,
+    "generated_ode_samples": 100,
+    "generated_mhe_discrete_samples": 100,
+    "maximum_absolute_difference": 0.0,
+    "both_generators_tested_on_path_with_spaces": true
+  },
+  "source_integrity_and_relative_path_checks_passed": true,
+  "hardware_flash_performed": false,
+  "hardware_test_performed": false,
+  "limitations": [
+    "Compilation and generated-model equality do not establish hardware stability or worst-case execution time.",
+    "Only the NUCLEO-H753ZI FurutaShield baseline is provided; other shields and direct linear MPC are not implemented."
+  ]
+}

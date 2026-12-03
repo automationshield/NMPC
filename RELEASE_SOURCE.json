@@ -1,0 +1,6 @@
+{
+  "source_repository": "Keterez/H753ZI_acados_leapc",
+  "source_commit": "f63afc63e732791ad65b1ad0b0c89cd61d42f39d",
+  "default": "four-state NMPC, EKF, full HPIPM, N10, RK4x4; original manual dual weights",
+  "acados_commit": "7e1d1152c1babd6ea04af1c9d73444fe8381057b"
+}

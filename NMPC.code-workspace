@@ -1,0 +1,39 @@
+{
+  "folders": [
+    {
+      "name": "FurutaShield",
+      "path": "FurutaShield"
+    },
+    {
+      "name": "NMPC repository",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.pio": true,
+      "**/build": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "FurutaShield: build",
+        "type": "shell",
+        "command": "pio run --project-dir \"${workspaceFolder:FurutaShield}/PlatformIO\"",
+        "problemMatcher": [
+          "$gcc"
+        ]
+      },
+      {
+        "label": "FurutaShield: upload",
+        "type": "shell",
+        "command": "pio run --project-dir \"${workspaceFolder:FurutaShield}/PlatformIO\" --target upload",
+        "problemMatcher": [
+          "$gcc"
+        ]
+      }
+    ]
+  }
+}

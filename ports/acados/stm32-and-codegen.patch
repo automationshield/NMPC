@@ -1,0 +1,83 @@
+--- a/acados/utils/timing.c
++++ b/acados/utils/timing.c
+@@ -32,7 +32,16 @@
+ #include "acados/utils/timing.h"
+ 
+ 
+-#if (defined _WIN32 || defined _WIN64)
++#if defined(__STM32__)
++#include "stm32h7xx.h"
++/* DWT is enabled at application startup. Unsigned subtraction handles wrap
++ * for intervals below one counter revolution (~9 s at 480 MHz). */
++void acados_tic(acados_timer* t) { t->tic = DWT->CYCCNT; }
++real_t acados_toc(acados_timer* t)
++{
++    return (real_t)(uint32_t)(DWT->CYCCNT - t->tic) / (real_t)SystemCoreClock;
++}
++#elif (defined _WIN32 || defined _WIN64)
+ 
+ void acados_tic(acados_timer* t)
+ {
+--- a/acados/utils/timing.h
++++ b/acados/utils/timing.h
+@@ -38,7 +38,10 @@
+ extern "C" {
+ #endif
+ 
+-#if (defined _WIN32 || defined _WIN64)
++#if defined(__STM32__)
++#include <stdint.h>
++typedef struct acados_timer_ { uint32_t tic; } acados_timer;
++#elif (defined _WIN32 || defined _WIN64)
+ 
+ /* Use Windows QueryPerformanceCounter for timing. */
+ #include <Windows.h>
+--- a/acados/ocp_nlp/ocp_nlp_sqp_rti.c
++++ b/acados/ocp_nlp/ocp_nlp_sqp_rti.c
+@@ -355,12 +355,10 @@
+ // utility functions
+ static void reset_stats_and_sub_timers(ocp_nlp_sqp_rti_memory *mem)
+ {
+-    mem->nlp_mem->nlp_timings->time_lin = 0.0;
+-    mem->nlp_mem->nlp_timings->time_reg = 0.0;
+-    mem->nlp_mem->nlp_timings->time_qp_sol = 0.0;
+-    mem->nlp_mem->nlp_timings->time_qp_solver_call = 0.0;
+-    mem->nlp_mem->nlp_timings->time_qp_xcond = 0.0;
+-    mem->nlp_mem->nlp_timings->time_glob = 0.0;
++    /* Include integrator and scaling counters too: collect_integrator_timings
++     * adds stage times, so leaving these untouched accumulates across RTIs.
++     * The common reset preserves preparation/feedback phase totals. */
++    ocp_nlp_timings_reset(mem->nlp_mem->nlp_timings);
+     mem->nlp_mem->iter = 0;
+ }
+ 
+--- a/interfaces/acados_matlab_octave/render_file.m
++++ b/interfaces/acados_matlab_octave/render_file.m
+@@ -41,7 +41,7 @@
+         in_file = [name, ext];
+     end
+ 
+-    os_cmd = [t_renderer_location, ' "',...
++    os_cmd = ['"', t_renderer_location, '" "',...
+         template_glob, '"', ' ', '"', in_file, '"', ' ', '"',...
+         json_fullfile, '"', ' ', '"', out_file, '"'];
+ 
+--- a/interfaces/acados_template/acados_template/utils.py
++++ b/interfaces/acados_template/acados_template/utils.py
+@@ -340,13 +340,9 @@
+     with set_directory(output_dir):
+         tera_path = get_tera()
+ 
+-        # call tera as system cmd
+-        os_cmd = f"{tera_path} '{template_glob}' '{in_file}' '{json_path}' '{out_file}'"
+-        # Windows cmd.exe can not cope with '...', so use "..." instead:
+-        if os.name == 'nt':
+-            os_cmd = os_cmd.replace('\'', '\"')
+-
+-        status = os.system(os_cmd)
++        # Pass arguments directly: repository paths may contain spaces.
++        os_cmd = [tera_path, template_glob, in_file, json_path, out_file]
++        status = call(os_cmd)
+         if status != 0:
+             print(f"\nRendering file {in_file} failed.\n\n",
+                   "Known issues:\n",

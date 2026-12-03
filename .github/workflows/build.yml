@@ -1,0 +1,19 @@
+name: FurutaShield firmware
+on: [push, pull_request]
+jobs:
+  platformio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tools/prepare_acados.py
+      - run: python -m pip install platformio -r FurutaShield/Python/requirements.txt
+      - name: Install Linux template renderer
+        env:
+          ACADOS_SOURCE_DIR: ${{ github.workspace }}/build/acados
+        run: python -c "from acados_template.utils import get_tera; get_tera(force_download=True)"
+      - run: python FurutaShield/Python/generate.py --install
+      - run: python tools/check_release.py
+      - run: pio run --project-dir FurutaShield/PlatformIO

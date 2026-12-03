@@ -1,0 +1,49 @@
+{
+  "url": "https://github.com/acados/acados.git",
+  "commit": "7e1d1152c1babd6ea04af1c9d73444fe8381057b",
+  "layout": "Official acados submodule; the project patch and target files are applied only under build/acados.",
+  "submodules": {
+    "acados/external/blasfeo": "22b5a67753781879c1d2d61969ac28c87e00e3ff",
+    "acados/external/hpipm": "57c5dba41909787ea5460aebf7fa03f384f871be",
+    "acados/external/jsonlab": "288dc922ab94bec42405541e7f50036d9716c5d7"
+  },
+  "patches": [
+    {
+      "path": "acados/utils/timing.c",
+      "upstream_sha256": "9c387db71ba36c420a3e7103e7f0e7d178eb795abce77fcc750f83928196cb43",
+      "sha256": "9dfb0b754af15cb12381e3c4b415df446257daef82eb6bcb007233e60f6b8508"
+    },
+    {
+      "path": "acados/utils/timing.h",
+      "upstream_sha256": "091f434e62ecce968a8d32c341c8f438c53d42f0f4a39980b01b3dd7422751eb",
+      "sha256": "76df134dfceb4d9cc50954738f3a7dce658dde417789681e0cf1b599d9109014"
+    },
+    {
+      "path": "acados/ocp_nlp/ocp_nlp_sqp_rti.c",
+      "upstream_sha256": "e35de015291783e656a05b0703f287d71caa6fad0fa2e769582a5fd81ea5aa66",
+      "sha256": "23de3498083351a96c653f6483c8f6a6a4bca767c5d8ad27a8d2aed3cc17f2f7"
+    },
+    {
+      "path": "interfaces/acados_matlab_octave/render_file.m",
+      "upstream_sha256": "93c96e248c764bf4323ff81fc600c424ee6e45fe99b6d0484efed238d371590d",
+      "sha256": "955f82acba0e609720fd72e54a490f09eaa0c32f88bc230a25b6978e9fa663ee",
+      "reason": "Quote the renderer executable so MATLAB generation works when the repository path contains spaces."
+    },
+    {
+      "path": "interfaces/acados_template/acados_template/utils.py",
+      "upstream_sha256": "5050e6f813ac54878d5696802bef764df669171f2b39f593d019c2cfcc39b415",
+      "sha256": "ef0e08c6f0c9d961b21469b196c8b66cf082a1f9b0e6a2f6383676553f8669b2",
+      "reason": "Invoke the renderer without a shell so Python generation supports repository paths with spaces."
+    }
+  ],
+  "generated_headers": [
+    {
+      "path": "external/blasfeo/include/blasfeo_target.h",
+      "sha256": "67d536d60743a55b998d865c2f74b48f59fc0ecd811cccf2fc80a631bee54238"
+    }
+  ],
+  "renderer": {
+    "source_commit": "c41c5a03a03a42d3ac5084ddcd415502f7721b05",
+    "binary_sha256": "05b7c088a92b57bbef5b9a23d039e3f0999bcd3d3af16170e560d49a16b3650a"
+  }
+}
