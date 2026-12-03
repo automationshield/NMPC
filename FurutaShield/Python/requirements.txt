@@ -1,0 +1,8 @@
+# Run pip from the repository root after python tools/prepare_acados.py.
+-e ./build/acados/interfaces/acados_template
+casadi==3.7.2
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+Deprecated>=1.2
+cython>=3.0

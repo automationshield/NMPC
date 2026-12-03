@@ -1,0 +1,32 @@
+#pragma once
+/* Defaults preserve the QP comparison controller. Experimental builds opt in. */
+#ifndef DEF_NMPC_SWING_TUNED
+#define DEF_NMPC_SWING_TUNED 0
+#endif
+#ifndef DEF_NMPC_SWING_ARM_SCALE
+#if DEF_NMPC_SWING_TUNED == 3
+#define DEF_NMPC_SWING_ARM_SCALE 1.0
+#elif DEF_NMPC_SWING_TUNED == 2
+#define DEF_NMPC_SWING_ARM_SCALE 10.0
+#elif DEF_NMPC_SWING_TUNED == 1
+#define DEF_NMPC_SWING_ARM_SCALE 15.0
+#else
+#define DEF_NMPC_SWING_ARM_SCALE 1.0
+#endif
+#endif
+#ifndef DEF_NMPC_SWING_RATE_SCALE
+#define DEF_NMPC_SWING_RATE_SCALE 1.0
+#endif
+#ifndef DEF_NMPC_SWING_INPUT_SCALE
+#define DEF_NMPC_SWING_INPUT_SCALE 1.0
+#endif
+#ifndef DEF_NMPC_CAPTURE_HYSTERESIS
+#define DEF_NMPC_CAPTURE_HYSTERESIS DEF_NMPC_SWING_TUNED
+#endif
+#ifndef DEF_NMPC_SWING_SEED_ACCEL
+#if DEF_NMPC_SWING_TUNED
+#define DEF_NMPC_SWING_SEED_ACCEL 10.0
+#else
+#define DEF_NMPC_SWING_SEED_ACCEL 0.0
+#endif
+#endif
